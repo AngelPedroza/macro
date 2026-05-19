@@ -1,0 +1,55 @@
+name: ✨ Feature request
+description: Propose a new feature or enhancement.
+title: "[feat] "
+labels: ["enhancement", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the idea. Before filing, please skim [ROADMAP.md](../../ROADMAP.md) and the "Out of scope" section — Windows ports, mobile, cloud sync, and telemetry are off the table.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Describe the user pain. Avoid jumping straight to a solution.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: What other approaches did you weigh? Why this one?
+    validations:
+      required: false
+
+  - type: dropdown
+    id: milestone
+    attributes:
+      label: Which milestone do you think this fits?
+      options:
+        - "M0 — Foundation"
+        - "M1 — Draft brain"
+        - "M2 — LLM commentary"
+        - "M3 — Minimal UI"
+        - "M4 — Polish + release"
+        - "M5+ — Post-MVP / overlays"
+        - "I don't know"
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: riot
+    attributes:
+      label: Riot ToS check
+      options:
+        - label: This proposal stays within the LCU + Live Client Data + public Riot REST APIs. No memory reads, no input automation, no fog-of-war bypass.
+          required: true

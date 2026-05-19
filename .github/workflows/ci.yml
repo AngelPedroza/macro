@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_BACKTRACE: short
+
+jobs:
+  fmt:
+    name: rustfmt
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt
+      - run: cargo fmt --all -- --check
+
+  clippy:
+    name: clippy
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo clippy --workspace --all-targets -- -D warnings
+
+  test:
+    name: test
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo test --workspace --exclude macro-app
+
+  hex-invariant:
+    name: hex-invariant (domain has no adapter deps)
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: cargo tree on macro-domain
+        run: |
+          set -euo pipefail
+          out=$(cargo tree -p macro-domain --edges no-build,no-dev)
+          echo "$out"
+          # Forbidden adapter dependencies in the domain crate. If any of these
+          # show up, the hexagonal architecture has been violated.
+          forbidden='reqwest|^irelia|^riven|^ort|rusqlite|eframe|egui'
+          if echo "$out" | grep -E "$forbidden"; then
+            echo "::error::macro-domain pulls in a forbidden adapter dependency."
+            exit 1
+          fi
+          echo "OK: macro-domain has no forbidden adapter dependencies."
+
+  swift:
+    name: swift build + test (MacroApp)
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: swift build
+        working-directory: macos/MacroApp
+        run: swift build
+      - name: swift test
+        working-directory: macos/MacroApp
+        run: swift test

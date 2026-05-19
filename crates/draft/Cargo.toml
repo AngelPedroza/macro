@@ -1,0 +1,22 @@
+[package]
+name = "macro-draft"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Draft model adapter (ort/ONNX) for the DraftModel port. Stub in M0; real impl lands in M1."
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+macro-domain = { path = "../domain" }
+
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+
+# ort enabled in M1 once we have an ONNX model to load.
+# ort = "2"

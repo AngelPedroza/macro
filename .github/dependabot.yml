@@ -1,0 +1,46 @@
+version: 2
+updates:
+  # Rust workspace
+  - package-ecosystem: "cargo"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 10
+    labels:
+      - "dependencies"
+      - "rust"
+    groups:
+      tokio-stack:
+        patterns:
+          - "tokio"
+          - "tokio-*"
+          - "tracing"
+          - "tracing-*"
+      serde-stack:
+        patterns:
+          - "serde"
+          - "serde_*"
+      clap:
+        patterns:
+          - "clap"
+          - "clap_*"
+
+  # GitHub Actions
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    labels:
+      - "dependencies"
+      - "ci"
+
+  # Python pipeline (added once pipeline/requirements.txt lands in M1)
+  # Uncomment in M1:
+  # - package-ecosystem: "pip"
+  #   directory: "/pipeline"
+  #   schedule:
+  #     interval: "weekly"
+  #   labels:
+  #     - "dependencies"
+  #     - "python"

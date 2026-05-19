@@ -1,0 +1,33 @@
+[package]
+name = "macro-app"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Composition root: wires concrete adapters into the domain Coach, owns the tokio runtime, hosts the egui UI (M3+)."
+default-run = "macro-app"
+
+[[bin]]
+name = "macro-app"
+path = "src/main.rs"
+
+[dependencies]
+macro-domain = { path = "../domain" }
+macro-lcu = { path = "../lcu" }
+macro-riot = { path = "../riot" }
+macro-draft = { path = "../draft" }
+macro-llm = { path = "../llm" }
+
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "sync", "time", "signal"] }
+futures-util.workspace = true
+anyhow.workspace = true
+clap.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+# UI is OUT of this crate by design (post-pivot 2026-05-18). The macOS UI lives
+# in `macos/MacroApp/` as a SwiftUI app that bundles this crate's release binary
+# as a helper tool and talks to it over a Unix-domain socket.
+# M3 adds: `tokio::net::UnixListener` IPC server in `src/modes/ipc.rs`.

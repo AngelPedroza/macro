@@ -1,0 +1,33 @@
+Macro — Mac-native League of Legends coaching tool
+Copyright 2026 Angel Pedroza
+
+This product is licensed under the Apache License, Version 2.0
+(see LICENSE). It bundles or depends on the following third-party works:
+
+  * League of Legends, the League of Legends client, the LCU local API,
+    the Live Client Data API, and the public Riot Games REST APIs are
+    properties of Riot Games, Inc. Macro is NOT endorsed by Riot Games
+    and does not reflect the views or opinions of Riot Games or anyone
+    officially involved in producing or managing League of Legends.
+
+  * irelia (LCU client crate) — MIT/Apache-2.0
+    https://crates.io/crates/irelia
+
+  * riven (Rust Riot API client) — MIT
+    https://crates.io/crates/riven
+
+  * ort (ONNX Runtime bindings for Rust) — MIT/Apache-2.0
+    https://github.com/pykeio/ort
+
+  * llama.cpp — MIT
+    https://github.com/ggerganov/llama.cpp
+
+  * Qwen 2.5 — Apache-2.0 (model weights downloaded at runtime,
+    not bundled in source distribution)
+    https://huggingface.co/Qwen
+
+  * egui / eframe — MIT/Apache-2.0
+    https://github.com/emilk/egui
+
+  * tokio, reqwest, serde, thiserror, anyhow, clap, tracing, futures,
+    and assorted ecosystem crates — see Cargo.lock for full attribution.

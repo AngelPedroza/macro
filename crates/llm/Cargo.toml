@@ -1,0 +1,23 @@
+[package]
+name = "macro-llm"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "LLM adapter (llama.cpp sidecar via local HTTP) for the LlmCompletion port. Stub in M0; real impl lands in M2."
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+macro-domain = { path = "../domain" }
+
+tokio.workspace = true
+async-trait.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+
+# reqwest enabled in M2 when sidecar HTTP client lands.
+# reqwest = { version = "0.12", features = ["json"] }

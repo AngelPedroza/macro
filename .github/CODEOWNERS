@@ -1,0 +1,9 @@
+# Default reviewer for all PRs until co-maintainers join.
+*       @AngelPedroza
+
+# Architecture-critical files: extra scrutiny.
+/crates/domain/**           @AngelPedroza
+/IMPLEMENTATION_PLAN.md     @AngelPedroza
+/ROADMAP.md                 @AngelPedroza
+/SECURITY.md                @AngelPedroza
+/.github/workflows/**       @AngelPedroza

@@ -1,0 +1,25 @@
+[package]
+name = "macro-domain"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Pure domain types, port traits, and Coach orchestrator for Macro. NO adapter dependencies."
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+# Hexagonal invariant: only pure, runtime-or-language deps allowed here.
+# No reqwest, no irelia, no riven, no ort, no rusqlite, no eframe.
+tokio = { workspace = true, features = ["sync", "rt", "macros", "time"] }
+futures-core.workspace = true
+futures-util.workspace = true
+async-trait.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+tokio = { workspace = true, features = ["sync", "rt", "macros", "time", "rt-multi-thread"] }

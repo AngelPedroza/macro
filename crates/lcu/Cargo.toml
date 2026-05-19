@@ -1,0 +1,29 @@
+[package]
+name = "macro-lcu"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "LCU adapter: lockfile watcher, HTTPS+WebSocket client, IreliaLcuStream impl of the domain LcuEventStream port."
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+macro-domain = { path = "../domain" }
+
+tokio.workspace = true
+tokio-stream = "0.1"
+futures-core.workspace = true
+futures-util.workspace = true
+async-trait.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+
+# LCU-specific.
+irelia = "0.11"
+notify = "6"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls-native-roots"] }
+base64 = "0.22"

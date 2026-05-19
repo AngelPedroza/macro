@@ -1,0 +1,47 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/domain",
+    "crates/lcu",
+    "crates/riot",
+    "crates/draft",
+    "crates/llm",
+    "crates/app",
+]
+
+[workspace.package]
+version = "0.0.1"
+edition = "2021"
+rust-version = "1.90"
+license = "Apache-2.0"
+repository = "https://github.com/AngelPedroza/macro"
+homepage = "https://github.com/AngelPedroza/macro"
+authors = ["Angel Pedroza"]
+
+[workspace.dependencies]
+# Shared across the workspace. Adapter crates may add their own private deps;
+# the `domain` crate must add NOTHING here that talks to a network or OS.
+
+# Async runtime + utilities
+tokio = { version = "1.38", features = ["rt-multi-thread", "macros", "sync", "time", "signal"] }
+futures-core = "0.3"
+futures-util = "0.3"
+async-trait = "0.1"
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Errors + logging
+thiserror = "1"
+anyhow = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+
+# CLI
+clap = { version = "4", features = ["derive", "env"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"

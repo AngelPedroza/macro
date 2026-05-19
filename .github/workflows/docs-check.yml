@@ -1,0 +1,54 @@
+name: docs-check
+
+# Enforces the "code without doc updates is incomplete" rule:
+# if a PR touches `crates/<X>/src/**`, it MUST also touch `docs/crates/<X>.md`.
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "crates/**"
+      - "docs/crates/**"
+
+jobs:
+  check:
+    name: per-crate docs touched
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check that touched crates have docs updated
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          base="origin/${GITHUB_BASE_REF}"
+          git fetch origin "${GITHUB_BASE_REF}" --depth=1
+
+          changed=$(git diff --name-only "${base}"...HEAD)
+          echo "Changed files:"
+          echo "${changed}"
+          echo "---"
+
+          fail=0
+          for crate in domain lcu riot draft llm app; do
+            if echo "${changed}" | grep -qE "^crates/${crate}/src/"; then
+              if ! echo "${changed}" | grep -qE "^docs/crates/${crate}\.md$"; then
+                echo "::error::crates/${crate}/src/** changed but docs/crates/${crate}.md was not updated."
+                fail=1
+              else
+                echo "OK: crate '${crate}' has accompanying docs update."
+              fi
+            fi
+          done
+
+          if [ "${fail}" -ne 0 ]; then
+            echo ""
+            echo "Update the matching docs/crates/<name>.md file in this PR."
+            echo "See CONTRIBUTING.md and docs/contributing.md for the convention."
+            exit 1
+          fi
+
+          echo "All touched crates have accompanying docs updates."

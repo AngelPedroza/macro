@@ -1,0 +1,57 @@
+# Rust
+/target
+**/target/
+**/*.rs.bk
+Cargo.lock.bak
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Python pipeline
+pipeline/.venv/
+pipeline/__pycache__/
+pipeline/*.pyc
+pipeline/data/
+pipeline/.env
+
+# Secrets
+.env
+.env.local
+*.key
+*.pem.local
+
+# Models + caches (downloaded at runtime, never committed)
+models/
+vendor/llama.cpp/build/
+bin/llama-server
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Xcode / SwiftPM
+macos/MacroApp/.build/
+macos/MacroApp/.swiftpm/
+macos/MacroApp/DerivedData/
+macos/MacroApp/build/
+macos/MacroApp/*.xcodeproj/xcuserdata/
+macos/MacroApp/*.xcodeproj/project.xcworkspace/xcuserdata/
+*.xcuserstate
+
+# Build artifacts
+*.app/
+*.dmg
+Macro.app
+SHA256SUMS
+
+# Logs
+*.log
+logs/

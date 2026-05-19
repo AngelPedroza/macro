@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 💬 Questions & ideas
+    url: https://github.com/AngelPedroza/macro/discussions
+    about: Open-ended questions, ideas, or design feedback go in Discussions.
+  - name: 🔐 Security disclosure
+    url: https://github.com/AngelPedroza/macro/security/advisories/new
+    about: Report a vulnerability privately. Do NOT open a public issue.
